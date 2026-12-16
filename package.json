@@ -1,0 +1,10 @@
+{
+  "name": "coms",
+  "private": true,
+  "scripts": {
+    "replay": "replay"
+  },
+  "devDependencies": {
+    "@puppeteer/replay": "3.1.3"
+  }
+}
