@@ -190,8 +190,10 @@ def analyze_screenshots(
     )
     pixel_result = compare_images(baseline_path, actual_path, diff_path)
     match_config = MatchingConfig()
-    if algorithm in {"uied_baseline", "orb_only"}:
+    if algorithm == "uied_baseline":
         match_config = replace(match_config, alpha=1.0, beta=0.0)
+    elif algorithm == "orb_only":
+        match_config = replace(match_config, alpha=1.0, beta=0.0, orb_only=True)
     matching = match_components(
         baseline_features,
         actual_features,
