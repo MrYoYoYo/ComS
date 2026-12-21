@@ -13,6 +13,7 @@ class MatchingConfig:
     alpha: float = 0.6
     beta: float = 0.4
     orb_weight: float = 0.6
+    orb_only: bool = False
     color_weight: float = 0.25
     texture_weight: float = 0.15
     direction_weight: float = 0.25
@@ -86,6 +87,13 @@ def _orb_similarity(first: dict | None, second: dict | None) -> float | None:
 def _visual_cost(first: dict, second: dict, config: MatchingConfig) -> dict:
     modalities = []
     orb_score = _orb_similarity(first.get("orb"), second.get("orb"))
+    if config.orb_only:
+        similarity = orb_score if orb_score is not None else 0.0
+        return {
+            "similarity": round(similarity, 6),
+            "cost": round(1.0 - similarity, 6),
+            "orb_similarity": None if orb_score is None else round(orb_score, 6),
+        }
     if orb_score is not None:
         modalities.append((config.orb_weight, orb_score))
 
