@@ -1,8 +1,10 @@
+import base64
 import unittest
 
 from backend.app.algorithms.layout_graph import build_layout_graph
 from backend.app.algorithms.matching import (
     MatchingConfig,
+    _visual_cost,
     _hungarian_assignment,
     match_components,
 )
@@ -29,6 +31,25 @@ class MatchingTests(unittest.TestCase):
 
     def graph(self, components: list[dict]) -> dict:
         return build_layout_graph(components, {"width": 100, "height": 100})
+
+    def test_orb_only_ignores_color_and_texture_when_descriptors_are_missing(self) -> None:
+        first = self.feature(1)
+        second = self.feature(2)
+        result = _visual_cost(first, second, MatchingConfig(orb_only=True))
+        self.assertEqual(0.0, result["similarity"])
+        self.assertEqual(1.0, result["cost"])
+
+    def test_orb_only_uses_orb_descriptors_without_color_or_texture(self) -> None:
+        first = self.feature(1)
+        second = self.feature(2)
+        descriptors = base64.b64encode(bytes([0] * 32)).decode("ascii")
+        first["orb"] = {"descriptor_shape": [1, 32], "data": descriptors}
+        second["orb"] = {"descriptor_shape": [1, 32], "data": descriptors}
+        second["color_histogram"] = {key: [0.0] * 16 for key in ("h", "s", "v")}
+        second["texture_histogram"] = [0.0] * 16
+        result = _visual_cost(first, second, MatchingConfig(orb_only=True))
+        self.assertEqual(1.0, result["similarity"])
+        self.assertEqual(0.0, result["cost"])
 
     def test_hungarian_finds_global_minimum_not_greedy_pairing(self) -> None:
         assignment = _hungarian_assignment([[1.0, 2.0], [1.1, 100.0]])
