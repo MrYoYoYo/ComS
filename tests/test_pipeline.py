@@ -48,7 +48,7 @@ class ScreenshotPipelineTests(unittest.TestCase):
         # ORB 比较需要包含角点和局部纹理的组件样本；纯色矩形保留在其他测试中。
         orb_sample = self.baseline.copy()
         rng = np.random.default_rng(42)
-        texture = rng.integers(5, 36, size=(49, 59), dtype=np.uint8)
+        texture = rng.integers(0, 256, size=(49, 59), dtype=np.uint8)
         orb_sample[26:75, 31:90] = np.repeat(texture[:, :, None], 3, axis=2)
         cv2.imwrite(str(self.baseline_path), orb_sample)
         self.write_actual(orb_sample.copy())
