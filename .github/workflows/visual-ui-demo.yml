@@ -1,0 +1,54 @@
+name: Visual UI regression demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/visual-ui-regression-algorithms
+    paths:
+      - "backend/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "scripts/ci_visual_demo.py"
+      - ".github/workflows/visual-ui-demo.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: feature/visual-ui-regression-algorithms
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+          python -m playwright install --with-deps chromium
+
+      - name: Run automated tests
+        run: python -m pytest -q
+
+      - name: Run visual demo and capture screenshots
+        run: python scripts/ci_visual_demo.py
+
+      - name: Upload screenshots and analysis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coms-visual-ui-demo
+          path: ci-output/
+          if-no-files-found: warn
+          retention-days: 14
