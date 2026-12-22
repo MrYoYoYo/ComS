@@ -32,11 +32,13 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pytest
-          python -m playwright install --with-deps chromium
+          python -m pip install -v -r requirements.txt pytest
+
+      - name: Install Playwright Chromium
+        run: python -m playwright install chromium
 
       - name: Run automated tests
         run: python -m pytest -q
