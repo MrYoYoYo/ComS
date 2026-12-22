@@ -62,9 +62,33 @@ class ScreenshotPipelineTests(unittest.TestCase):
                     algorithm,
                 )
                 self.assertEqual(algorithm, outcome["comparison"]["algorithm"])
+                diagnostics = {
+                    "counts": outcome["comparison"]["component_counts"],
+                    "baseline": [
+                        {
+                            "id": item["component_id"],
+                            "bbox": item["bbox"],
+                            "orb_keypoints": item["orb"]["keypoint_count"],
+                            "descriptor_shape": item["orb"]["descriptor_shape"],
+                        }
+                        for item in outcome["analysis"].get("baseline_features", {}).get("components", [])
+                    ],
+                    "actual": [
+                        {
+                            "id": item["component_id"],
+                            "bbox": item["bbox"],
+                            "orb_keypoints": item["orb"]["keypoint_count"],
+                            "descriptor_shape": item["orb"]["descriptor_shape"],
+                        }
+                        for item in outcome["analysis"].get("actual_features", {}).get("components", [])
+                    ],
+                    "unmatched_baseline": outcome["comparison"].get("unmatched_baseline"),
+                    "unmatched_actual": outcome["comparison"].get("unmatched_actual"),
+                }
                 self.assertGreater(
                     outcome["comparison"]["component_counts"]["matched"],
                     0,
+                    msg=f"组件匹配诊断：{diagnostics}",
                 )
                 self.assertTrue(result_path.is_file())
 
