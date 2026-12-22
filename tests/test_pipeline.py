@@ -45,7 +45,13 @@ class ScreenshotPipelineTests(unittest.TestCase):
         self.assertTrue(self.diff_path.is_file())
 
     def test_feature_comparison_modes_run_independently(self) -> None:
-        self.write_actual(self.baseline.copy())
+        # ORB 比较需要包含角点和局部纹理的组件样本；纯色矩形保留在其他测试中。
+        orb_sample = self.baseline.copy()
+        rng = np.random.default_rng(42)
+        texture = rng.integers(5, 36, size=(49, 59), dtype=np.uint8)
+        orb_sample[26:75, 31:90] = np.repeat(texture[:, :, None], 3, axis=2)
+        cv2.imwrite(str(self.baseline_path), orb_sample)
+        self.write_actual(orb_sample.copy())
         for algorithm in ("uied_baseline", "orb_only", "visual_layout"):
             with self.subTest(algorithm=algorithm):
                 result_path = self.root / f"{algorithm}.png"
