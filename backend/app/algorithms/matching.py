@@ -78,7 +78,7 @@ def _orb_similarity(first: dict | None, second: dict | None) -> float | None:
     )
     if not matches:
         return 0.0
-    matches.sort(key=lambda item: item.distance)
+    matches = sorted(matches, key=lambda item: item.distance)
     coverage = len(matches) / min(len(first_descriptors), len(second_descriptors))
     quality = sum(max(0.0, 1.0 - match.distance / 256.0) for match in matches) / len(matches)
     return min(1.0, coverage) * quality
