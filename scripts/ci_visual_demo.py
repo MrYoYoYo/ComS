@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BACKEND = ROOT / "backend"
-ARTIFACTS = BACKEND / "artifacts"
+ARTIFACTS = ROOT / "artifacts"
 BASELINES = ARTIFACTS / "baselines"
 FIXTURE_DIR = ROOT / "ci_demo_site"
 OUTPUT = ROOT / "ci-output"
@@ -129,8 +129,8 @@ def main() -> None:
             browser.close()
 
         for source, target in [
-            (BACKEND / "artifacts" / "screenshots" / f"{run['id']}.png", OUTPUT / "02-api-captured.png"),
-            (BACKEND / "artifacts" / "results" / f"{run['id']}.png", OUTPUT / "05-diff-annotated.png"),
+            (ARTIFACTS / "screenshots" / f"{run['id']}.png", OUTPUT / "02-api-captured.png"),
+            (ARTIFACTS / "results" / f"{run['id']}.png", OUTPUT / "05-diff-annotated.png"),
         ]:
             if source.exists():
                 target.write_bytes(source.read_bytes())
