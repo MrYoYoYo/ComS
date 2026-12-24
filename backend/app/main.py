@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from playwright.async_api import async_playwright
 
-from backend.app.algorithms.pipeline import SUPPORTED_ALGORITHMS, analyze_screenshots
+from backend.app.algorithms.pipeline import analyze_screenshots
 from backend.app.browser import capture_screenshot
 
 app = FastAPI(title="ComS 视觉检测")
@@ -39,7 +39,6 @@ class RunRequest(BaseModel):
     browser: str = "chrome"
     viewport: str = "pc"
     session_id: str | None = None
-    algorithm: str = "visual_layout"
 
 
 class BaselineRequest(BaseModel):
@@ -161,8 +160,6 @@ async def create_run(request: RunRequest) -> dict:
     viewports = {"pc": (1440, 900), "ipad": (820, 1180)}
     if request.viewport not in viewports:
         raise HTTPException(status_code=422, detail="终端选项无效")
-    if request.algorithm not in SUPPORTED_ALGORITHMS:
-        raise HTTPException(status_code=422, detail="检测算法选项无效")
     if request.baseline_id and not re.fullmatch(r"[\w-]{1,120}", request.baseline_id):
         raise HTTPException(status_code=422, detail="基准图编号无效")
     baseline_path = BASELINE_DIR / f"{request.baseline_id}.png" if request.baseline_id else None
@@ -193,7 +190,6 @@ async def create_run(request: RunRequest) -> dict:
             baseline_path,
             actual_path,
             diff_path,
-            request.algorithm,
         )
         temporary_analysis = analysis_path.with_suffix(".tmp")
         temporary_analysis.write_text(
