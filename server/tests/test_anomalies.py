@@ -1,10 +1,10 @@
 import unittest
 
-from server.src.algorithms.anomalies import (
+from server.src.detection.anomalies import (
     analyze_responsive_layouts,
     compare_layout_failures,
 )
-from server.src.algorithms.layout_graph import build_layout_graph
+from server.src.detection.layout_graph import build_layout_graph
 
 
 class LayoutAnomalyTests(unittest.TestCase):

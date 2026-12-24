@@ -1,6 +1,6 @@
 import unittest
 
-from server.src.algorithms.layout_graph import (
+from server.src.detection.layout_graph import (
     LayoutGraphConfig,
     build_layout_graph,
 )
