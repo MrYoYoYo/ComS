@@ -6,10 +6,9 @@ on:
     branches:
       - feature/visual-ui-regression-algorithms
     paths:
-      - "backend/**"
-      - "tests/**"
-      - "requirements.txt"
-      - "scripts/ci_visual_demo.py"
+      - "server/**"
+      - "web/**"
+      - "experiments/**"
       - ".github/workflows/visual-ui-demo.yml"
 
 permissions:
@@ -30,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: server/requirements.txt
 
       - name: Install CJK fonts
         run: |
@@ -41,16 +40,20 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -v -r requirements.txt pytest
+          python -m pip install -v -r server/requirements.txt pytest
 
       - name: Install Playwright Chromium
         run: python -m playwright install chromium
 
+      - name: Install frontend dependencies
+        working-directory: web
+        run: npm ci
+
       - name: Run automated tests
-        run: python -m pytest -q
+        run: python -m pytest -q server/tests
 
       - name: Run visual demo and capture screenshots
-        run: python scripts/ci_visual_demo.py
+        run: python server/scripts/ci_visual_demo.py
 
       - name: Upload screenshots and analysis
         if: always()

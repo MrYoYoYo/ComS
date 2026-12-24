@@ -1,49 +1,47 @@
 # ComS
-A tool for detecting visual defects in web pages by comparing UI components and their layout relationships across different screen sizes.
 
-## Development setup
+基于视觉特征与布局约束的 Web UI 自动化检测系统。
 
-The backend is a small FastAPI application. Python 3.10+ and Node.js 18+ are required.
+## 项目结构
 
-1. Create and activate a virtual environment, then install the Python dependencies:
+- `web/`：前端页面及 Node.js 工具依赖。
+- `server/src/`：FastAPI 服务、网页截图和正式自研检测算法。
+- `server/scripts/`：后端辅助脚本。
+- `server/tests/`：后端自动化测试。
+- `experiments/`：Pixel Difference、ORB Feature Matching 和自研算法的论文对比实验。
+- `research/`：参考论文、参考源码与研究记录。
 
-   ```sh
-   python -m venv .venv
-   source .venv/bin/activate
-   python -m pip install -r requirements.txt
-   python -m playwright install chromium
-   ```
+## 环境准备
 
-2. Install the Chrome DevTools Recorder replay CLI:
+Python 3.10+、Node.js 18+。
 
-   ```sh
-   npm install
-   ```
-
-## Run the backend
-
-From the repository root, start the development server:
-
-```sh
-uvicorn backend.app.main:app --reload
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS / Linux:
+source .venv/bin/activate
+python -m pip install -r server/requirements.txt
+python -m playwright install chromium
+cd web
+npm ci
 ```
 
-The health endpoint is available at <http://127.0.0.1:8000/health>, and the interactive API documentation is at <http://127.0.0.1:8000/docs>.
+## 启动系统
 
-## Capture a screenshot
+在项目根目录执行：
 
-`backend.app.browser.capture_screenshot` uses Playwright's installed Chromium browser and saves a full-page screenshot:
-
-```sh
-python -c "import asyncio; from backend.app.browser import capture_screenshot; asyncio.run(capture_screenshot('https://example.com', 'artifacts/example.png'))"
+```bash
+python -m uvicorn server.src.main:app --reload
 ```
 
-## Record and replay browser flows
+浏览器访问 http://127.0.0.1:8000/ ，接口文档位于 http://127.0.0.1:8000/docs 。
 
-Use Chrome's DevTools Recorder panel to record a user flow and export it as a JSON recording. Save the exported file under `recordings/`, then replay it from the repository root:
+## 测试
 
-```sh
-npm run replay -- recordings/example.json
+```bash
+python -m pytest -q server/tests
 ```
 
-The Python dependencies include `opencv-python-headless` for future image-processing work. Visual detection algorithms are not implemented yet.
+## 对比实验
+
+三组算法位于 `experiments/algorithms/`。其中 `ours.py` 只调用正式系统中的自研算法，不复制算法实现。实验数据放在 `experiments/dataset/`，运行结果放在 `experiments/results/`。
