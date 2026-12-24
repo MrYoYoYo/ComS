@@ -12,7 +12,8 @@ def main() -> None:
     parser.add_argument("test", type=Path)
     parser.add_argument("--output", type=Path, default=Path("ours.json"))
     args = parser.parse_args()
-    result = analyze_screenshots(args.baseline, args.test, None)
+    diff_path = args.output.with_name(args.output.stem + "_diff.png")
+    result = analyze_screenshots(args.baseline, args.test, diff_path)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(result["comparison"], ensure_ascii=False, indent=2),
