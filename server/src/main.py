@@ -70,7 +70,7 @@ def _image_url(path: Path | None) -> str | None:
 
 @app.get("/")
 async def home() -> FileResponse:
-    return FileResponse(Path(__file__).parent / "static" / "index.html")
+    return FileResponse(ROOT / "web" / "src" / "index.html")
 
 
 @app.get("/api/baselines")
