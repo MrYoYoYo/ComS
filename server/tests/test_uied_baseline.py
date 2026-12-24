@@ -3,7 +3,7 @@ import unittest
 try:
     import cv2
     import numpy as np
-    from backend.app.algorithms.uied_baseline import (
+    from server.src.detection.uied_baseline import (
         UIEDBaselineConfig,
         _merge_intersecting_boxes,
         _remove_long_lines,

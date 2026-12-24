@@ -5,7 +5,7 @@ from pathlib import Path
 try:
     import cv2
     import numpy as np
-    from backend.app.vision import (
+    from server.src.vision import (
         _find_edge_overflow,
         _find_overlaps,
         compare_images,

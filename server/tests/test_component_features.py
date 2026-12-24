@@ -4,7 +4,7 @@ import unittest
 try:
     import cv2
     import numpy as np
-    from backend.app.algorithms.features import (
+    from server.src.algorithms.features import (
         FeatureConfig,
         extract_component_features,
     )

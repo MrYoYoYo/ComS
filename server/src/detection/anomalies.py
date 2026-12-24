@@ -1,6 +1,6 @@
 from dataclasses import asdict, dataclass
 
-from backend.app.algorithms.matching import MatchingConfig, match_components
+from server.src.detection.matching import MatchingConfig, match_components
 
 
 @dataclass(frozen=True)

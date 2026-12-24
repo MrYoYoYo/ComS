@@ -7,7 +7,7 @@ from unittest.mock import patch
 try:
     import cv2
     import numpy as np
-    from backend.app import main
+    from server.src import main
 except ImportError:
     cv2 = None
     np = None
@@ -36,7 +36,7 @@ class RunApiTests(unittest.IsolatedAsyncioTestCase):
                     cv2.rectangle(image, (30, 25), (90, 75), (20, 20, 20), -1)
                     cv2.imwrite(output_path, image)
 
-                with patch("backend.app.main.capture_screenshot", new=capture):
+                with patch("server.src.main.capture_screenshot", new=capture):
                     result = await main.create_run(
                         main.RunRequest(
                             url="https://example.com",

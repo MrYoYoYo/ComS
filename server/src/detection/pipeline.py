@@ -3,13 +3,13 @@ from pathlib import Path
 
 import cv2
 
-from backend.app.algorithms.anomalies import compare_layout_failures
-from backend.app.algorithms.features import extract_component_features
-from backend.app.algorithms.layout_graph import build_layout_graph
-from backend.app.algorithms.matching import MatchingConfig, match_components
-from backend.app.algorithms.uied_baseline import detect_components
-from backend.app.algorithms.webui_improved import detect_web_components
-from backend.app.vision import compare_images
+from server.src.detection.anomalies import compare_layout_failures
+from server.src.algorithms.features import extract_component_features
+from server.src.algorithms.layout_graph import build_layout_graph
+from server.src.algorithms.matching import MatchingConfig, match_components
+from server.src.algorithms.uied_baseline import detect_components
+from server.src.algorithms.webui_improved import detect_web_components
+from server.src.vision import compare_images
 
 SUPPORTED_ALGORITHMS = {
     "pixel_difference",

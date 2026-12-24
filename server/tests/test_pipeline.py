@@ -5,7 +5,7 @@ from pathlib import Path
 try:
     import cv2
     import numpy as np
-    from backend.app.algorithms.pipeline import analyze_screenshots
+    from server.src.detection.pipeline import analyze_screenshots
 except ImportError:
     cv2 = None
     np = None

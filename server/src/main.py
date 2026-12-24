@@ -12,8 +12,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from playwright.async_api import async_playwright
 
-from backend.app.algorithms.pipeline import analyze_screenshots
-from backend.app.browser import capture_screenshot
+from server.src.detection.pipeline import analyze_screenshots
+from server.src.browser import capture_screenshot
 
 app = FastAPI(title="ComS 视觉检测")
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,7 +25,7 @@ RECORDING_DIR = DATA_DIR / "recordings"
 RUNS_FILE = DATA_DIR / "runs.json"
 for directory in (BASELINE_DIR, SCREENSHOT_DIR, RESULT_DIR, RECORDING_DIR):
     directory.mkdir(parents=True, exist_ok=True)
-app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
+app.mount("/static", StaticFiles(directory=ROOT / "web" / "src"), name="static")
 
 
 @app.get("/health")
@@ -267,7 +267,7 @@ async def replay_recording(recording_id: str) -> dict:
             "replay",
             "--",
             str(recording_path),
-            cwd=ROOT,
+            cwd=ROOT / "web",
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.STDOUT,
         )

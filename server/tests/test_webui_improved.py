@@ -3,7 +3,7 @@ import unittest
 try:
     import cv2
     import numpy as np
-    from backend.app.algorithms.webui_improved import (
+    from server.src.detection.webui_improved import (
         WebUIImprovedConfig,
         _adaptive_kernel_size,
         coalesce_text_fragments,

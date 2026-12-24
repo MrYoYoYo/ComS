@@ -1,8 +1,8 @@
 import base64
 import unittest
 
-from backend.app.algorithms.layout_graph import build_layout_graph
-from backend.app.algorithms.matching import (
+from server.src.algorithms.layout_graph import build_layout_graph
+from server.src.algorithms.matching import (
     MatchingConfig,
     _visual_cost,
     _hungarian_assignment,

@@ -10,8 +10,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-BACKEND = ROOT / "backend"
+ROOT = Path(__file__).resolve().parents[2]
+BACKEND = ROOT / "server"
 ARTIFACTS = ROOT / "artifacts"
 BASELINES = ARTIFACTS / "baselines"
 FIXTURE_DIR = ROOT / "ci_demo_site"
@@ -94,7 +94,7 @@ def main() -> None:
         stderr=subprocess.DEVNULL,
     )
     app_server = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+        [sys.executable, "-m", "uvicorn", "server.src.main:app", "--host", "127.0.0.1", "--port", "8000"],
         cwd=ROOT,
         stdout=(OUTPUT / "uvicorn.log").open("w", encoding="utf-8"),
         stderr=subprocess.STDOUT,

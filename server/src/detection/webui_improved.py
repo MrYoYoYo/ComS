@@ -2,7 +2,7 @@ from dataclasses import asdict, dataclass, field, replace
 
 import numpy as np
 
-from backend.app.algorithms.uied_baseline import (
+from server.src.detection.uied_baseline import (
     UIEDBaselineConfig,
     detect_components,
 )
