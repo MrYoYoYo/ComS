@@ -4,11 +4,11 @@ from pathlib import Path
 import cv2
 
 from server.src.detection.anomalies import compare_layout_failures
-from server.src.algorithms.features import extract_component_features
-from server.src.algorithms.layout_graph import build_layout_graph
-from server.src.algorithms.matching import MatchingConfig, match_components
-from server.src.algorithms.uied_baseline import detect_components
-from server.src.algorithms.webui_improved import detect_web_components
+from server.src.detection.features import extract_component_features
+from server.src.detection.layout_graph import build_layout_graph
+from server.src.detection.matching import MatchingConfig, match_components
+from server.src.detection.uied_baseline import detect_components
+from server.src.detection.webui_improved import detect_web_components
 from server.src.vision import compare_images
 
 SUPPORTED_ALGORITHMS = {
