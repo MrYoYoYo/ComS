@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ComS · 视觉检测工作台</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ComS 首页"><span class="brand-mark">C</span><span>ComS <small>视觉检测工作台</small></span></a>
+      <div class="baseline-control">
+        <label for="baseline-select">当前基准图</label>
+        <select id="baseline-select"><option value="">暂无基准图</option></select>
+      </div>
+      <div class="top-meta"><span class="health-dot"></span>本地检测环境 <span class="version">视觉差分 · v0.1</span></div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <button class="collapse-button" id="collapse-button" title="折叠操作栏" aria-label="折叠操作栏">‹</button>
+        <section class="side-section">
+          <div class="section-title"><span class="section-icon">▣</span><h2>截图执行</h2></div>
+          <form id="capture-form">
+            <label for="url-input">网页 URL</label>
+            <input id="url-input" type="url" placeholder="https://example.com" required>
+            <div class="field-row">
+              <div><label for="browser-select">浏览器</label><select id="browser-select"><option value="chrome">Chrome</option><option value="edge">Edge</option></select></div>
+              <div><label for="viewport-select">模拟终端</label><select id="viewport-select"><option value="pc">PC · 1440</option><option value="ipad">iPad · 820</option></select></div>
+            </div>
+            <label class="algorithm-label" for="algorithm-select">检测算法</label>
+            <select class="algorithm-select" id="algorithm-select">
+              <option value="visual_layout">视觉特征 + 布局联合（推荐）</option>
+              <option value="orb_only">ORB 外观匹配</option>
+              <option value="uied_baseline">UIED 切片基线 + ORB</option>
+              <option value="pixel_difference">Pixel Difference 对照</option>
+            </select>
+            <button class="secondary-button manual-button" id="manual-button" type="button">↗ 打开网页并手动操作</button>
+            <button class="primary-button" id="capture-button" type="submit"><span>▶</span> 执行截图检测</button>
+            <p class="hint">联合算法以组件视觉和布局匹配为主，像素差分保留为独立对照。</p>
+          </form>
+        </section>
+
+        <section class="side-section recording-section">
+          <div class="section-title"><span class="section-icon">⏺</span><h2>录制与回放</h2></div>
+          <label for="recording-select">已有录制记录</label>
+          <select id="recording-select"><option value="">选择录制文件</option></select>
+          <div class="recording-actions">
+            <label class="secondary-button file-button">导入录制 JSON<input id="recording-file" type="file" accept=".json,application/json" hidden></label>
+            <button class="secondary-button" id="replay-button" type="button" disabled>回放</button>
+          </div>
+          <p class="hint">在 Chrome DevTools Recorder 中录制并导出 JSON 后导入。</p>
+        </section>
+
+        <section class="history-section">
+          <div class="section-title"><span class="section-icon">◷</span><h2>执行历史</h2><span class="history-count" id="history-count">0</span></div>
+          <div id="history-list" class="history-list"><div class="empty-history">暂无执行记录</div></div>
+        </section>
+        <div class="sidebar-footer">ComS · 本地视觉回归检测</div>
+      </aside>
+
+      <main class="main-content">
+        <div class="main-heading">
+          <div class="heading-copy"><div class="eyebrow">VISUAL REGRESSION</div><h1 id="page-title">基准图预览</h1><p id="page-subtitle">选择基准图，或从左侧开始一次截图检测。</p></div>
+          <div class="heading-actions">
+            <a class="secondary-button" id="analysis-link" hidden target="_blank" rel="noopener">算法明细 JSON</a>
+            <button class="secondary-button" id="save-baseline-button" hidden>＋ 设为基准图</button>
+            <button class="secondary-button back-button" id="back-button" hidden>← 返回基准图</button>
+          </div>
+        </div>
+        <section class="result-panel">
+          <div class="result-toolbar">
+            <div class="view-tabs" role="tablist">
+              <button class="view-tab active" data-view="baseline">基准截图</button>
+              <button class="view-tab" data-view="actual">实际截图</button>
+              <button class="view-tab" data-view="diff">差异标记</button>
+            </div>
+            <div id="run-status" class="status-badge neutral">待检测</div>
+          </div>
+          <div class="image-stage" id="image-stage">
+            <img id="result-image" alt="网页视觉检测截图" hidden>
+            <div class="image-empty" id="image-empty"><div class="empty-illustration">▧</div><strong>等待选择基准截图</strong><span>检测结果与差异标记将在此处展示</span></div>
+            <div class="image-caption" id="image-caption" hidden></div>
+          </div>
+          <div class="image-meta"><span id="image-dimensions">—</span><span id="run-time">—</span></div>
+        </section>
+        <section class="details-panel">
+          <div class="details-heading"><div><h2>差异详情</h2><span id="issue-summary">选择一条执行记录查看检测信息</span></div><div class="legend"><span><i class="legend-dot fail"></i>差异区域</span><span><i class="legend-dot pass"></i>基准内容</span></div></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>差异类型</th><th>位置</th><th>差异描述</th><th>检测状态</th></tr></thead>
+              <tbody id="issue-table"><tr><td class="table-empty" colspan="4">暂无差异信息</td></tr></tbody></table>
+          </div>
+          <div class="algorithm-note">检测方法：OpenCV 像素阈值差分与形态学区域合并 · 当前为基础视觉基线，非组件语义识别</div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
